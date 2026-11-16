@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f14">
+  <title>Timetable — make room for what matters</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#today" aria-label="Timetable home"><span class="brand-mark">✳</span><span>dayleaf</span></a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="today"><span class="nav-icon">◷</span><span>My day</span><span class="nav-count" id="nav-count">0</span></button>
+        <button class="nav-item" data-page="week"><span class="nav-icon">▦</span><span>Week</span></button>
+        <button class="nav-item" data-page="month"><span class="nav-icon">▤</span><span>Month</span></button>
+      </nav>
+      <div class="side-label side-label-spaced">GROW AT YOUR PACE</div>
+      <nav class="primary-nav" aria-label="Personal growth">
+        <button class="nav-item" data-page="progress"><span class="nav-icon">↗</span><span>Progress</span></button>
+        <button class="nav-item" data-page="focus"><span class="nav-icon">✺</span><span>Focus &amp; streaks</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="gentle-card"><div class="gentle-icon">☘</div><div class="gentle-title">A little progress<br>is still progress.</div><div class="gentle-caption">Plan gently. Grow steadily.</div></div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span class="crumb-leaf">✳</span><span>My workspace</span><span class="crumb-slash">/</span><span id="crumb-current">My day</span></div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="search-input" placeholder="Search your plans" aria-label="Search tasks"><kbd>⌘ K</kbd></label>
+          <button class="icon-button theme-button" id="theme-toggle" aria-label="Toggle light theme" title="Toggle theme">◐</button>
+        </div>
+      </header>
+      <section class="content" id="content" aria-live="polite"></section>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="mobile-nav-item active" data-page="today"><span>◷</span>Today</button>
+        <button class="mobile-nav-item" data-page="week"><span>▦</span>Week</button>
+        <button class="mobile-nav-item" data-page="progress"><span>↗</span>Progress</button>
+        <button class="mobile-nav-item" data-page="settings"><span>⚙</span>Settings</button>
+      </nav>
+    </main>
+  </div>
+  <dialog id="task-dialog" class="task-dialog">
+    <form id="task-form" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">MAKE SPACE FOR IT</div><h2 id="dialog-title">Add a task</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="task-id">
+      <label class="field-label" for="task-title">What would you like to do?</label>
+      <input class="text-field title-field" id="task-title" maxlength="90" placeholder="e.g. Take a proper lunch break" required>
+      <div class="field-grid">
+        <label><span class="field-label">Date</span><input class="text-field" id="task-date" type="date" required></label>
+        <label><span class="field-label">Start time</span><input class="text-field" id="task-time" type="time" value="09:00" required></label>
+        <label><span class="field-label">Duration</span><select class="text-field" id="task-duration"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></label>
+        <label><span class="field-label">Category</span><select class="text-field" id="task-category"><option>Work</option><option>Health</option><option>Personal</option><option>Learning</option><option>Social</option><option>Other</option></select></label>
+      </div>
+      <label class="field-label" for="task-notes">A note for later <span class="optional">· optional</span></label>
+      <textarea class="text-field notes-field" id="task-notes" rows="2" placeholder="Anything helpful to remember?"></textarea>
+      <div class="dialog-actions"><button type="button" class="button button-quiet cancel-dialog">Cancel</button><button type="submit" class="button button-primary">Save task <span>→</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
